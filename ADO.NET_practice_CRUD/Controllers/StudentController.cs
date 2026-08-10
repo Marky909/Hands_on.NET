@@ -58,9 +58,9 @@ namespace ADO.NET_practice_CRUD.Controllers
                 StudentModel student = new StudentModel
                 {
                     Id = Convert.ToInt32(reader["Id"]),
-                    Name = reader["Name"].ToString(),
+                    Name = reader["Name"].ToString() ?? "",
                     Age = Convert.ToInt32(reader["Age"]),
-                    Email= reader["Email"].ToString()
+                    Email= reader["Email"].ToString() ?? "" //used ?? "" to avoid the warnings of possible null reference assignement
                 };
                 students.Add(student);
             }
