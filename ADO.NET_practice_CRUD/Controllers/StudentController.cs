@@ -66,5 +66,71 @@ namespace ADO.NET_practice_CRUD.Controllers
             }
             return View(students);
         }
+
+
+        public IActionResult Edit(int id)
+        {
+            StudentModel student = new StudentModel();
+
+            string connectionString = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=ADO.NET_practice_CRUD_DB;Integrated Security=True;Connect Timeout=30;Encrypt=True;Trust Server Certificate=False;Application Intent=ReadWrite;Multi Subnet Failover=False;Command Timeout=30";
+
+            string query = @"SELECT Id, Name, Age, Email
+                     FROM StudentDB
+                     WHERE Id = @Id";
+
+            using SqlConnection connection = new SqlConnection(connectionString);
+            using SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@Id", id);
+
+            connection.Open();
+
+            using SqlDataReader reader = command.ExecuteReader();
+
+            if (reader.Read())
+            {
+                student.Id = Convert.ToInt32(reader["Id"]);
+                student.Name = Convert.ToString(reader["Name"]);
+                student.Age = Convert.ToInt32(reader["Age"]);
+                student.Email = Convert.ToString(reader["Email"]);
+            }
+
+            return View(student);
+        }
+
+        [HttpPost]
+        public IActionResult Edit(StudentModel student)
+        {
+            string connectionString =
+                @"Data Source=(localdb)\MSSQLLocalDB;
+          Initial Catalog=ADO.NET_practice_CRUD_DB;
+          Integrated Security=True;
+          Connect Timeout=30;
+          Encrypt=True;
+          Trust Server Certificate=False;
+          Application Intent=ReadWrite;
+          Multi Subnet Failover=False;
+          Command Timeout=30";
+
+            string query = @"UPDATE StudentDB
+                     SET Name = @Name,
+                         Age = @Age,
+                         Email = @Email
+                     WHERE Id = @Id";
+
+            using SqlConnection connection = new SqlConnection(connectionString);
+            using SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@Id", student.Id);
+            command.Parameters.AddWithValue("@Name", student.Name);
+            command.Parameters.AddWithValue("@Age", student.Age);
+            command.Parameters.AddWithValue("@Email", student.Email);
+
+            connection.Open();
+            command.ExecuteNonQuery();
+
+            return RedirectToAction("SelectStudent");
+        
+    }
     }
 }
