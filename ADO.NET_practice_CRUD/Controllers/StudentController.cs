@@ -132,5 +132,26 @@ namespace ADO.NET_practice_CRUD.Controllers
             return RedirectToAction("SelectStudent");
         
     }
+        public IActionResult Delete(int id)
+        {
+            string connectionString = @"Data Source=(localdb)\MSSQLLocalDB;
+          Initial Catalog=ADO.NET_practice_CRUD_DB;
+          Integrated Security=True;
+          Connect Timeout=30;
+          Encrypt=True;
+          Trust Server Certificate=False;
+          Application Intent=ReadWrite;
+          Multi Subnet Failover=False;
+          Command Timeout=30";
+
+            using SqlConnection connection = new SqlConnection(connectionString);
+            string query = @"DELETE FROM StudentDB WHERE Id = @Id";
+            using SqlCommand command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@ID", id);
+            connection.Open();
+            command.ExecuteNonQuery();
+
+            return RedirectToAction("SelectStudent");
+        }
     }
 }
