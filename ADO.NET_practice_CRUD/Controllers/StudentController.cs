@@ -67,7 +67,7 @@ namespace ADO.NET_practice_CRUD.Controllers
             return View(students);
         }
 
-
+        [HttpGet] //by defualt HttpGet
         public IActionResult Edit(int id)
         {
             StudentModel student = new StudentModel();
