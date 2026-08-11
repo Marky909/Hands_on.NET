@@ -89,10 +89,14 @@ namespace ADO.NET_practice_CRUD.Controllers
 
             if (reader.Read())
             {
-                student.Id = Convert.ToInt32(reader["Id"]);
-                student.Name = Convert.ToString(reader["Name"]);
-                student.Age = Convert.ToInt32(reader["Age"]);
-                student.Email = Convert.ToString(reader["Email"]);
+                StudentModel std = new StudentModel
+                {
+                    Id = Convert.ToInt32(reader["Id"]),
+                    Name = Convert.ToString(reader["Name"]) ?? "",
+                    Age = Convert.ToInt32(reader["Age"]),
+                    Email = Convert.ToString(reader["Email"]) ?? ""
+                };
+                
             }
 
             return View(student);
